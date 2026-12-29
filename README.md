@@ -240,3 +240,7 @@ Questions or feedback? Visit the template forums on Railway Central Station:
 ## License
 
 GPL-3.0-only — see [LICENSE](LICENSE)
+
+## Homelab CI runners
+
+General CI jobs run in the `homelab-public` organization runner group. Public repositories never use `homelab-private`. Existing private deployment boundaries are preserved. A matching online runner must be available; otherwise jobs queue. Publishing jobs with provider-specific runner requirements are reviewed separately.

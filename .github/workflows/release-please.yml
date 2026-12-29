@@ -25,7 +25,7 @@ permissions:
 jobs:
   # ── Step 1: Run Release Please ────────────────────────────────────────────
   release-please:
-    runs-on: ${{ vars.RELEASE_PLEASE_RUNNER || 'ubuntu-latest' }}
+    runs-on: { group: homelab-public }
     outputs:
       events_released:     ${{ steps.rp.outputs['packages/swetrix-events-mcp-server--release_created'] }}
       admin_released:      ${{ steps.rp.outputs['packages/swetrix-admin-mcp-server--release_created'] }}
@@ -112,7 +112,7 @@ jobs:
       needs.release-please.outputs.events_released == 'true' ||
       needs.release-please.outputs.admin_released == 'true' ||
       needs.release-please.outputs.statistics_released == 'true'
-    runs-on: ${{ vars.PUBLISH_RUNNER || 'ubuntu-latest' }}
+    runs-on: { group: homelab-public }
     strategy:
       fail-fast: false
       matrix:
